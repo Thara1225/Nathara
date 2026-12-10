@@ -1,4 +1,4 @@
-# Nathara - tsl
+# Nathara -
 
 Nathara is a mobile-first girls' occasionwear and frocks storefront. The site is built with React and Vite, uses Supabase for customer accounts, saved carts, product data, image storage, and admin permissions, and sends checkout requests to WhatsApp. An optional self-hosted AI virtual try-on runs in a separate Python backend.
 
@@ -307,3 +307,249 @@ The backend selects CUDA when available, then Apple Silicon MPS, otherwise CPU. 
 - [Supabase Auth CAPTCHA](https://supabase.com/docs/guides/auth/auth-captcha)
 - [Vercel Vite deployment](https://vercel.com/docs/frameworks/frontend/vite)
 - [FASHN VTON 1.5 source and license](https://github.com/fashn-AI/fashn-vton-1.5)
+
+
+# Nathara 2.0 – System Improvements & Development Roadmap
+
+## 1. Security Enhancements
+
+- [ ] Implement secure authentication and authorization.
+- [ ] Strengthen password policies and password reset functionality.
+- [ ] Implement Role-Based Access Control (RBAC).
+- [ ] Review and strengthen Supabase Row Level Security (RLS) policies.
+- [ ] Prevent unauthorized access to customer accounts and data.
+- [ ] Secure admin dashboard routes and backend operations.
+- [ ] Implement API authentication and authorization.
+- [ ] Add API rate limiting and request throttling.
+- [ ] Implement CAPTCHA protection for authentication endpoints.
+- [ ] Protect against SQL Injection, Cross-Site Scripting (XSS), CSRF and other common web vulnerabilities.
+- [ ] Implement secure session management and expiration.
+- [ ] Enforce HTTPS across the application.
+- [ ] Configure security headers.
+- [ ] Secure environment variables and API credentials.
+- [ ] Ensure Supabase Service Role keys and private secrets are never exposed in frontend code.
+- [ ] Implement security event logging and monitoring.
+- [ ] Configure automated database backups and recovery procedures.
+
+## 2. Backend & API Improvements
+
+- [ ] Strengthen FastAPI backend architecture.
+- [ ] Implement centralized API authentication and authorization.
+- [ ] Add request validation and standardized error handling.
+- [ ] Implement API rate limiting.
+- [ ] Add request-size and processing-time restrictions.
+- [ ] Validate uploaded files using MIME types, file signatures and image dimensions.
+- [ ] Implement secure API communication between frontend and backend.
+- [ ] Add structured application logging.
+- [ ] Implement API health monitoring.
+- [ ] Improve database query performance.
+- [ ] Implement appropriate database constraints and indexes.
+- [ ] Add database transaction handling for order and inventory operations.
+- [ ] Implement API versioning where required.
+
+## 3. AI Virtual Try-On Improvements
+
+- [ ] Secure the AI Virtual Try-On API.
+- [ ] Implement authenticated access to the AI backend.
+- [ ] Add per-user and IP-based request limits.
+- [ ] Validate uploaded customer photographs and product images.
+- [ ] Restrict image file types and dimensions.
+- [ ] Implement secure temporary image processing.
+- [ ] Automatically delete temporary uploaded and generated images.
+- [ ] Prevent unauthorized access to customer photographs.
+- [ ] Avoid storing personal image information in application logs.
+- [ ] Add explicit customer consent before image processing.
+- [ ] Implement AI request monitoring and usage tracking.
+- [ ] Configure processing timeouts and resource limits.
+- [ ] Protect the AI inference server from unauthorized usage.
+- [ ] Review AI model licensing and commercial usage requirements.
+
+## 4. Customer Privacy & Data Protection
+
+- [ ] Implement a comprehensive Privacy Policy.
+- [ ] Add a clear customer consent mechanism for AI image processing.
+- [ ] Protect customer contact information and account data.
+- [ ] Restrict access to personal customer information.
+- [ ] Use private storage for temporary customer photographs.
+- [ ] Use short-lived signed URLs for private image access.
+- [ ] Establish data retention and deletion policies.
+- [ ] Implement secure logout and session invalidation.
+- [ ] Avoid collecting unnecessary customer information.
+- [ ] Review third-party data processing and privacy policies.
+- [ ] Provide customers with appropriate account and data deletion options.
+
+## 5. E-Commerce Functionality Improvements
+
+- [ ] Implement a complete order management system.
+- [ ] Generate unique order reference numbers.
+- [ ] Store customer order history.
+- [ ] Implement order status management.
+- [ ] Add order confirmation functionality.
+- [ ] Implement inventory reservation and stock management.
+- [ ] Prevent duplicate orders and inventory inconsistencies.
+- [ ] Add order cancellation functionality.
+- [ ] Implement delivery and shipping information management.
+- [ ] Integrate a trusted online payment gateway.
+- [ ] Implement payment verification and transaction status handling.
+- [ ] Add customer order tracking.
+- [ ] Implement automated order notifications.
+- [ ] Add invoice and order receipt generation.
+- [ ] Implement refund and return management.
+- [ ] Improve WhatsApp checkout integration.
+
+### Order Status Management
+
+- Pending
+- Confirmed
+- Processing
+- Shipped
+- Delivered
+- Cancelled
+- Refunded
+
+## 6. Admin Dashboard Improvements
+
+- [ ] Develop an advanced admin dashboard.
+- [ ] Implement secure role-based admin permissions.
+- [ ] Add product management functionality.
+- [ ] Add order management functionality.
+- [ ] Improve inventory and stock management.
+- [ ] Add customer management functionality.
+- [ ] Implement sales analytics and reporting.
+- [ ] Add revenue and order statistics.
+- [ ] Display popular and best-selling products.
+- [ ] Add low-stock notifications.
+- [ ] Implement admin activity logs.
+- [ ] Add secure product image management.
+- [ ] Implement dashboard filtering and search.
+- [ ] Add export functionality for reports.
+
+## 7. Customer Experience Improvements
+
+- [ ] Implement a customer wishlist.
+- [ ] Add product reviews and ratings.
+- [ ] Implement verified-purchase reviews.
+- [ ] Improve product search and filtering.
+- [ ] Add product availability indicators.
+- [ ] Implement stock availability by size and colour.
+- [ ] Add customer order history.
+- [ ] Improve mobile responsiveness.
+- [ ] Optimize product images and loading performance.
+- [ ] Improve accessibility.
+- [ ] Add loading indicators and meaningful error messages.
+- [ ] Implement customer notification preferences.
+- [ ] Improve navigation and shopping experience.
+
+## 8. Notification System
+
+- [ ] Integrate a transactional email service.
+- [ ] Implement email verification.
+- [ ] Add password reset notifications.
+- [ ] Send order confirmation emails.
+- [ ] Send order status update notifications.
+- [ ] Add shipping and delivery notifications.
+- [ ] Configure secure SMTP credentials.
+- [ ] Implement notification failure handling.
+- [ ] Add notification logs.
+
+## 9. Quality Assurance & Software Testing
+
+- [ ] Implement frontend unit testing.
+- [ ] Implement backend unit testing.
+- [ ] Add API integration testing.
+- [ ] Implement end-to-end testing.
+- [ ] Perform database security testing.
+- [ ] Test Supabase RLS policies.
+- [ ] Test authentication and authorization.
+- [ ] Test admin access restrictions.
+- [ ] Test customer data isolation.
+- [ ] Perform file upload security testing.
+- [ ] Conduct OWASP Top 10 security testing.
+- [ ] Perform vulnerability scanning.
+- [ ] Conduct performance and load testing.
+- [ ] Test error handling and recovery scenarios.
+- [ ] Implement automated regression testing.
+
+### Recommended Testing Tools
+
+- Vitest – Frontend unit testing.
+- Playwright – End-to-end testing.
+- OWASP ZAP – Web application security testing.
+- Postman – API testing.
+- npm audit – Dependency vulnerability checking.
+- Pytest – Python backend testing.
+- GitHub Actions – Automated testing and CI/CD.
+
+## 10. Performance & Reliability
+
+- [ ] Optimize frontend rendering performance.
+- [ ] Implement lazy loading for images and components.
+- [ ] Optimize database queries.
+- [ ] Implement appropriate caching strategies.
+- [ ] Optimize AI inference performance.
+- [ ] Configure API timeouts and retries.
+- [ ] Implement error monitoring.
+- [ ] Add application health checks.
+- [ ] Configure database backup schedules.
+- [ ] Test backup restoration procedures.
+- [ ] Implement production resource monitoring.
+- [ ] Improve application scalability.
+
+## 11. DevOps & Deployment
+
+- [ ] Configure production and development environments separately.
+- [ ] Implement CI/CD pipelines using GitHub Actions.
+- [ ] Automate build and test processes.
+- [ ] Configure secure production environment variables.
+- [ ] Configure HTTPS and custom domain.
+- [ ] Implement deployment health checks.
+- [ ] Configure production database backups.
+- [ ] Secure backend deployment infrastructure.
+- [ ] Implement dependency and secret scanning.
+- [ ] Configure application monitoring and alerts.
+- [ ] Document deployment and rollback procedures.
+
+## 12. Documentation & Maintenance
+
+- [ ] Maintain an updated README.md.
+- [ ] Document system architecture.
+- [ ] Document database schema and relationships.
+- [ ] Document API endpoints.
+- [ ] Document authentication and authorization.
+- [ ] Document deployment instructions.
+- [ ] Document environment variable configuration.
+- [ ] Maintain a security policy.
+- [ ] Document backup and recovery procedures.
+- [ ] Maintain a changelog.
+- [ ] Document known issues and limitations.
+
+---
+
+## Development Priority
+
+| Phase | Focus | Priority |
+|---|---|---|
+| Phase 1 | Security audit and vulnerability fixes | Critical |
+| Phase 2 | Backend and API security | Critical |
+| Phase 3 | Customer privacy and AI security | Critical |
+| Phase 4 | Order and inventory management | High |
+| Phase 5 | Admin dashboard improvements | High |
+| Phase 6 | Payment and notification integration | High |
+| Phase 7 | Customer experience enhancements | Medium |
+| Phase 8 | Testing, performance and CI/CD | High |
+
+## Production Readiness Goals
+
+- Secure authentication and authorization.
+- Protected customer information.
+- Secure AI image processing.
+- Database-level access control.
+- Reliable order and inventory management.
+- Secure payment processing.
+- Automated testing and monitoring.
+- Backup and disaster recovery.
+- Production deployment with HTTPS.
+
+**Important:** All checklist items above represent planned improvements unless explicitly implemented and verified. Completion should be based on code review and testing, not simply marking a task as done.
+
+**Project Goal:** Transform Nathara into a secure, scalable, reliable and customer-friendly e-commerce platform with AI-powered virtual try-on capabilities.
