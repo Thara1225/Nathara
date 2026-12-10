@@ -1,0 +1,400 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-wine: #6c2b42;
+  --color-wine-dark: #4a1e30;
+  --color-peach: #e3b2a0;
+  --color-peach-light: #f3ddd0;
+  --color-cream: #f8ece3;
+  --color-cream-warm: #f0d9cc;
+  --color-off-white: #fffaf7;
+  --color-ink: #2b1620;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Jost", sans-serif;
+}
+
+:root {
+  font-family: "Jost", sans-serif;
+  color: #2b1620;
+  background: #f8ece3;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  color: #fffaf7;
+  background: #6c2b42;
+}
+
+.scroll-progress {
+  position: fixed;
+  z-index: 100;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 3px;
+  transform-origin: 0 50%;
+  background: #6c2b42;
+  will-change: transform;
+}
+
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #6c2b42;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.luxury-nav-link {
+  position: relative;
+  padding: 10px 0;
+  color: rgba(248, 236, 227, 0.82);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  transition: color 220ms ease;
+}
+
+.luxury-nav-link::after {
+  position: absolute;
+  right: 0;
+  bottom: 3px;
+  left: 0;
+  height: 1px;
+  content: "";
+  background: #e3b2a0;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.luxury-nav-link:hover,
+.luxury-nav-link:focus-visible {
+  color: #fffaf7;
+}
+
+.luxury-nav-link:hover::after,
+.luxury-nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.luxury-nav-link--light {
+  color: rgba(43, 22, 32, 0.78);
+}
+
+.luxury-nav-link--light:hover,
+.luxury-nav-link--light:focus-visible {
+  color: #6c2b42;
+}
+
+.luxury-nav-link--light::after {
+  background: #6c2b42;
+}
+
+.collection-product-image {
+  transition: transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.collection-product:hover .collection-product-image {
+  transform: scale(1.045);
+}
+
+.collection-product-grid {
+  grid-template-columns: repeat(var(--product-columns), minmax(0, 1fr));
+}
+
+.price-slider {
+  appearance: none;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: transparent;
+  pointer-events: none;
+}
+
+.price-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #fffaf7;
+  border-radius: 9999px;
+  background: #6c2b42;
+  box-shadow: 0 0 0 1px #6c2b42;
+  pointer-events: auto;
+  cursor: grab;
+}
+
+.price-slider::-moz-range-thumb {
+  width: 9px;
+  height: 9px;
+  border: 2px solid #fffaf7;
+  border-radius: 9999px;
+  background: #6c2b42;
+  box-shadow: 0 0 0 1px #6c2b42;
+  pointer-events: auto;
+  cursor: grab;
+}
+
+.price-slider::-webkit-slider-runnable-track,
+.price-slider::-moz-range-track {
+  height: 1px;
+  background: transparent;
+}
+
+.hero .section-kicker {
+  color: #f3ddd0;
+}
+
+.hero-heading em {
+  color: #f3ddd0;
+}
+
+.hero .editorial-heading em {
+  color: #f3ddd0;
+}
+
+.section-kicker::before {
+  width: 24px;
+  height: 1px;
+  content: "";
+  background: currentColor;
+}
+
+.editorial-heading {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+
+.editorial-heading em {
+  color: #6c2b42;
+  font-weight: 400;
+}
+
+.button-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid #6c2b42;
+  background: #6c2b42;
+  color: #fffaf7;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+.button-primary:hover {
+  background: #4a1e30;
+  border-color: #4a1e30;
+}
+
+.button-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid rgba(108, 43, 66, 0.48);
+  color: #6c2b42;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+
+.button-outline:hover {
+  color: #fffaf7;
+  background: #6c2b42;
+  border-color: #6c2b42;
+}
+
+.hero-orb {
+  animation: orb-drift 9s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.hero-orb--delay {
+  animation-delay: -4s;
+}
+
+.float-orb {
+  border: 1px solid rgba(255, 250, 247, 0.32);
+  border-radius: 9999px;
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255, 250, 247, 0.85) 0%, rgba(255, 250, 247, 0.26) 15%, transparent 36%),
+    radial-gradient(circle at 68% 76%, rgba(108, 43, 66, 0.13), transparent 49%),
+    radial-gradient(circle at 42% 38%, rgba(227, 178, 160, 0.64), rgba(243, 221, 208, 0.3) 56%, rgba(255, 250, 247, 0.16));
+  box-shadow:
+    inset -14px -18px 34px rgba(108, 43, 66, 0.09),
+    inset 10px 12px 24px rgba(255, 250, 247, 0.28),
+    0 18px 50px rgba(108, 43, 66, 0.08);
+  animation: float-ball 8s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.float-orb--two {
+  animation-delay: -3s;
+  animation-duration: 6s;
+}
+
+.float-orb--three {
+  animation-delay: -5s;
+  animation-duration: 10s;
+}
+
+.float-orb--four {
+  animation-delay: -2s;
+  animation-duration: 7s;
+}
+
+@keyframes float-ball {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.98);
+  }
+  50% {
+    transform: translate3d(12px, -20px, 0) scale(1.02);
+  }
+  100% {
+    transform: translate3d(-8px, -38px, 0) scale(1);
+  }
+}
+
+@keyframes orb-drift {
+  from {
+    transform: translate3d(0, -8px, 0);
+  }
+  to {
+    transform: translate3d(10px, 14px, 0);
+  }
+}
+
+.product-card {
+  transform-style: preserve-3d;
+}
+
+.product-image {
+  transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.product-card:hover .product-image {
+  transform: scale(1.055);
+}
+
+.quick-add {
+  transform: translateY(100%);
+  transition: transform 240ms ease;
+}
+
+.product-card:hover .quick-add,
+.product-card:focus-within .quick-add {
+  transform: translateY(0);
+}
+
+.category-photo {
+  will-change: transform;
+}
+
+.newsletter-input:focus {
+  outline: none;
+  border-color: #6c2b42;
+}
+
+@media (max-width: 767px) {
+  .hero-orb {
+    animation-duration: 14s;
+  }
+
+  .float-orb {
+    animation-duration: 12s;
+    opacity: 0.75;
+  }
+
+  .quick-add {
+    transform: translateY(0);
+    min-height: 40px;
+    font-size: 8px;
+  }
+
+  .collection-product-grid {
+    --product-columns: 2 !important;
+    gap: 1.5rem 0.65rem;
+  }
+
+  .collection-card-actions {
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .collection-product-grid {
+    --product-columns: 3 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .category-photo {
+    will-change: auto;
+  }
+
+  .float-orb {
+    animation: none;
+    will-change: auto;
+  }
+}
