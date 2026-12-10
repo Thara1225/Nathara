@@ -1,4 +1,4 @@
-# Nathara
+# Nathara - tsl
 
 Nathara is a mobile-first girls' occasionwear and frocks storefront. The site is built with React and Vite, uses Supabase for customer accounts, saved carts, product data, image storage, and admin permissions, and sends checkout requests to WhatsApp. An optional self-hosted AI virtual try-on runs in a separate Python backend.
 
